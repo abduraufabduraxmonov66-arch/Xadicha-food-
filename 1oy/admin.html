@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVOS — Admin panel</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="login-screen" id="login-screen">
+    <form class="login-card" id="login-form">
+      <div class="login-brand"><span>E</span>VOS</div>
+      <p>Admin panel</p>
+      <h1>Kirish</h1>
+      <label>
+        Parol
+        <input id="login-password" type="password" placeholder="Parolni kiriting" required autofocus>
+      </label>
+      <p class="login-error" id="login-error"></p>
+      <button type="submit">Panelni ochish</button>
+    </form>
+  </div>
+
+  <div class="admin-shell" id="admin-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span>E</span>VOS <small>Admin</small></div>
+      <nav>
+        <button class="nav-button active" type="button" data-view="dashboard">Umumiy ko‘rinish</button>
+        <button class="nav-button" type="button" data-view="orders">Buyurtmalar</button>
+        <button class="nav-button" type="button" data-view="products">Mahsulotlar</button>
+      </nav>
+      <button class="logout-button" id="logout-button" type="button">Chiqish</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p>EVOS Boshqaruv</p>
+          <h1 id="page-title">Umumiy ko‘rinish</h1>
+        </div>
+        <span class="online">Onlayn</span>
+      </header>
+
+      <section class="view active" id="dashboard-view">
+        <div class="stats">
+          <article><span>Jami buyurtmalar</span><strong id="order-count">0 ta</strong></article>
+          <article><span>Jami daromad</span><strong id="revenue-count">0 so‘m</strong></article>
+          <article><span>Mijozlar</span><strong id="customer-count">0 ta</strong></article>
+          <article><span>Mahsulotlar</span><strong id="item-count">0 ta</strong></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel">
+            <h2>Eng mashhur mahsulotlar</h2>
+            <div id="product-summary" class="product-summary"></div>
+          </section>
+          <section class="panel">
+            <h2>So‘nggi buyurtmalar</h2>
+            <div id="recent-orders" class="recent-orders"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="orders-view" hidden>
+        <div class="section-heading">
+          <h2>Barcha buyurtmalar</h2>
+          <input id="order-search" type="search" placeholder="Ism, telefon yoki manzil bo‘yicha izlash">
+        </div>
+        <div id="all-orders" class="order-list"></div>
+      </section>
+
+      <section class="view" id="products-view" hidden>
+        <div class="section-heading">
+          <h2>Mahsulotlar</h2>
+          <button class="primary-button" id="show-product-form" type="button">+ Yangi mahsulot</button>
+        </div>
+        <form class="product-form" id="product-form" hidden>
+          <input id="product-name" type="text" placeholder="Mahsulot nomi" required>
+          <input id="product-description" type="text" placeholder="Tavsif" required>
+          <input id="product-price" type="number" min="1" placeholder="Narxi" required>
+          <select id="product-category">
+            <option value="burger">Burger</option>
+            <option value="lavash">Lavash</option>
+            <option value="pizza">Pizza</option>
+            <option value="drink">Ichimlik</option>
+          </select>
+          <button class="primary-button" type="submit">Saqlash</button>
+          <button class="secondary-button" id="cancel-product" type="button">Bekor qilish</button>
+        </form>
+        <div id="product-list" class="product-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
